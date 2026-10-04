@@ -1,6 +1,6 @@
 {
   "language": "de-DE",
-  "audioVersion": 5,
+  "audioVersion": 6,
   "hysteresisFactor": 1.5,
   "positionSmoothingSeconds": 15,
   "fleet": [
