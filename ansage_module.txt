@@ -1,0 +1,140 @@
+ANSAGE-MODULE WDR FÄHREN
+=========================
+Alle Textbausteine, aus denen sich sämtliche Ansagen zusammensetzen.
+Kurze, einzeln aufnehmbare Module – beim Abspielen in der richtigen
+Reihenfolge hintereinander schneiden (Pausen von ca. 0,3-0,5s dazwischen
+klingen am natürlichsten).
+
+-----------------------------------------------------------------
+A) VARIABLE NAMEN (einzeln aufnehmen, überall wiederverwendbar)
+-----------------------------------------------------------------
+
+Häfen:
+  A1  Dagebüll
+  A2  Wyk auf Föhr
+  A3  Wittdün auf Amrum
+
+Schiffe:
+  A4  Nordfriesland
+  A5  Norderaue
+  A6  Schleswig-Holstein
+  A7  Uthlande
+
+-----------------------------------------------------------------
+B) EINLAUFEN – BEGRÜSSUNG
+-----------------------------------------------------------------
+  B1  Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von [HAFEN].
+
+-----------------------------------------------------------------
+C) EINLAUFEN – PKW-HINWEIS
+-----------------------------------------------------------------
+  C1  Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen.
+  C2  Pkw-Fahrer mit dem Ziel Wyk bitten wir jetzt schon mal zu den Fahrzeugen.
+      (nur Wyk, wenn die Fahrt danach weitergeht)
+
+-----------------------------------------------------------------
+D) EINLAUFEN – FUSSGÄNGER-VARIANTEN
+-----------------------------------------------------------------
+  D1  Fußgänger müssen wir leider bitten, das Schiff hier auch über das
+      Autodeck zu verlassen.
+      (ohne Seitenausstieg)
+
+  D2  Fußgänger steigen hier bitte wieder über den Seitenausstieg auf
+      Höhe des Salondecks aus.
+      (mit Seitenausstieg – Wyk, Wittdün)
+
+  D3  Für die Fußgänger steht auch hier der Seitenausstieg auf Höhe des
+      Salondecks bereit.
+      (mit Seitenausstieg – Dagebüll)
+
+  D4  Für die Fußgänger steht hier der Seitenausstieg auf Höhe des
+      Salondecks zur Verfügung.
+      (mit Seitenausstieg – Wyk, Durchgangsfahrt)
+
+-----------------------------------------------------------------
+E) EINLAUFEN – SCHLUSSSATZ
+-----------------------------------------------------------------
+  E1  Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen.
+      (Wyk auf Föhr, Wittdün auf Amrum – mit Seitenausstieg)
+  E2  Wir wünschen eine angenehme Weiterreise und sagen auf Wiedersehen.
+      (nur Dagebüll, mit Seitenausstieg)
+
+-----------------------------------------------------------------
+F) DURCHGANGS-HINWEIS (nur Wyk, wenn Fahrt weitergeht)
+-----------------------------------------------------------------
+  F1  Nach einem kurzen Zwischenstopp geht es dann mit uns weiter nach
+      [ZIEL].
+      ZIEL = Wittdün auf Amrum  (wenn Herkunft Dagebüll war)
+      ZIEL = Dagebüll           (wenn Herkunft Wittdün war)
+      → nutzt die Hafen-Module A1/A3
+
+-----------------------------------------------------------------
+G) ABLEGEN – BEGRÜSSUNG
+-----------------------------------------------------------------
+  G1  Wir begrüßen Sie an Bord der [SCHIFF].
+      → nutzt die Schiff-Module A4-A7
+
+-----------------------------------------------------------------
+H) ABLEGEN – ZIEL-PHRASEN (direkt an G1 anschließen)
+-----------------------------------------------------------------
+  H1  Wir legen jetzt ab.
+      (generisch, kein bekanntes Fahrtziel)
+
+  H2  Wir legen jetzt ab zur Überfahrt nach Wyk auf Föhr.
+      (ab Dagebüll)
+
+  H3  Wir legen jetzt ab zur Überfahrt nach Wittdün auf Amrum.
+      (ab Dagebüll, Direktfahrt)
+
+  H4  Wir legen jetzt ab zur Überfahrt über Wyk auf Föhr nach Wittdün
+      auf Amrum.
+      (ab Dagebüll, über Wyk)
+
+  H5  Wir legen jetzt ab zur Überfahrt nach Dagebüll.
+      (ab Wyk ODER ab Wittdün)
+
+  H6  Wir legen jetzt ab zur Überfahrt nach Wittdün auf Amrum.
+      (ab Wyk) – identisch mit H3, kann wiederverwendet werden
+
+  H7  Wir legen jetzt ab zur Überfahrt nach Wyk auf Föhr.
+      (ab Wittdün) – identisch mit H2, kann wiederverwendet werden
+
+  H8  Wir legen jetzt ab zur Überfahrt über Wyk auf Föhr nach Dagebüll.
+      (ab Wittdün, über Wyk)
+
+-----------------------------------------------------------------
+I) SONSTIGE / ZUSATZANSAGEN
+-----------------------------------------------------------------
+  I2  Bitte betreten Sie das Autodeck noch nicht. Wir werden erst einige
+      Fahrzeuge von Deck nehmen, sodass Sie im Anschluss sicher von Bord
+      kommen können.
+
+  (I1 "Ende der Durchsage." entfällt – wird nicht mehr verwendet.)
+
+-----------------------------------------------------------------
+BEISPIEL-ZUSAMMENSETZUNGEN (zur Kontrolle)
+-----------------------------------------------------------------
+
+Einlaufen Dagebüll, mit Seitenausstieg:
+  B1(Dagebüll) + C1 + D3 + E2
+
+Einlaufen Wyk, mit Seitenausstieg, Fahrt endet hier:
+  B1(Wyk auf Föhr) + C1 + D2 + E1
+
+Einlaufen Wyk, mit Seitenausstieg, Durchgangsfahrt weiter nach Wittdün:
+  B1(Wyk auf Föhr) + C2 + D4 + E1 + F1(Wittdün auf Amrum)
+
+Einlaufen Wittdün, mit Seitenausstieg:
+  B1(Wittdün auf Amrum) + C1 + D2 + E1
+
+Einlaufen (beliebiger Hafen), ohne Seitenausstieg:
+  B1(Hafen) + C1 + D1 + E1
+
+Ablegen Dagebüll Richtung Wittdün (über Wyk), Schiff Uthlande:
+  G1(Uthlande) + H4
+
+Ablegen Wyk Richtung Dagebüll, Schiff Norderaue:
+  G1(Norderaue) + H5
+
+Autodeck-Freigabe (eigenständig, unabhängig von GPS):
+  I2
