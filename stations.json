@@ -17,13 +17,13 @@
   },
   "textTemplates": {
     "arrival": {
-      "ohneSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger müssen wir leider bitten, das Schiff hier auch über das Autodeck zu verlassen. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen. Ende der Durchsage.",
+      "ohneSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger müssen wir leider bitten, das Schiff hier auch über das Autodeck zu verlassen. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen.",
       "mitSeitenausstieg": null
     },
     "departure": "Wir begrüßen Sie an Bord der {schiff}. Wir legen jetzt ab."
   },
   "secondaryAnnouncements": {
-    "autodeckFreigabe": "Bitte betreten Sie das Autodeck noch nicht. Wir werden erst einige Fahrzeuge von Deck nehmen, sodass Sie im Anschluss sicher von Bord kommen können. Ende der Durchsage."
+    "autodeckFreigabe": "Bitte betreten Sie das Autodeck noch nicht. Wir werden erst einige Fahrzeuge von Deck nehmen, sodass Sie im Anschluss sicher von Bord kommen können."
   },
   "departureDetection": {
     "stableRadiusMeters": 35,
@@ -46,7 +46,7 @@
       "arrival": {
         "radiusMeters": 100,
         "texts": {
-          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Für die Fußgänger steht auch hier der Seitenausstieg auf Höhe des Salondecks bereit. Wir wünschen eine angenehme Weiterreise und sagen auf Wiedersehen. Ende der Durchsage."
+          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Für die Fußgänger steht auch hier der Seitenausstieg auf Höhe des Salondecks bereit. Wir wünschen eine angenehme Weiterreise und sagen auf Wiedersehen."
         }
       },
       "departureRoutes": [
@@ -66,7 +66,7 @@
       "arrival": {
         "radiusMeters": 100,
         "texts": {
-          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger steigen hier bitte wieder über den Seitenausstieg auf Höhe des Salondecks aus. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen. Ende der Durchsage."
+          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger steigen hier bitte wieder über den Seitenausstieg auf Höhe des Salondecks aus. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen."
         },
         "throughTexts": {
           "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von Wyk auf Föhr. Pkw-Fahrer mit dem Ziel Wyk bitten wir jetzt schon mal zu den Fahrzeugen. Für die Fußgänger steht hier der Seitenausstieg auf Höhe des Salondecks zur Verfügung. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen. Nach einem kurzen Zwischenstopp geht es dann mit uns weiter nach {naechsterHafen}."
@@ -88,7 +88,7 @@
       "arrival": {
         "radiusMeters": 100,
         "texts": {
-          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger steigen hier bitte wieder über den Seitenausstieg auf Höhe des Salondecks aus. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen. Ende der Durchsage."
+          "mitSeitenausstieg": "Sehr geehrte Fahrgäste, in Kürze erreichen wir den Hafen von {hafen}. Die Pkw-Fahrer bitten wir jetzt schon mal zu den Fahrzeugen. Fußgänger steigen hier bitte wieder über den Seitenausstieg auf Höhe des Salondecks aus. Wir wünschen einen angenehmen Aufenthalt und sagen auf Wiedersehen."
         }
       },
       "departureRoutes": [
