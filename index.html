@@ -58,6 +58,13 @@
 <label class="berthLabel">Schiff (für Ansagen und Fahrplan-Automatik)</label>
 <select class="berthSelect" id="shipSelect"></select>
 
+<label class="berthLabel">Ansage-Stimme (vorproduzierte Audiodateien)</label>
+<select class="berthSelect" id="audioVoiceSelect">
+  <option value="eigen">Eigene Aufnahme (wo vorhanden, sonst Weiblich)</option>
+  <option value="weiblich">Weiblich (Alina)</option>
+  <option value="maennlich">Männlich (Thomas)</option>
+</select>
+
 <label class="berthLabel">Stimme für Ansagen (nur Notbehelf, falls keine Audiodatei vorliegt)</label>
 <select class="berthSelect" id="voiceSelect"></select>
 
@@ -113,6 +120,7 @@ const state = {
   selectedVoice: null,
   wakeLock: null,
   selectedShipKey: null,
+  audioVoice: 'eigen', // 'eigen' | 'weiblich' | 'maennlich' - welche Audiodatei-Variante abgespielt wird
   fahrplan: null,     // geladenes fahrplan_schedule.json
   autoModeOn: false,
   announcedScheduledDepartures: new Set(), // dedupe-Schlüssel bereits angesagter Fahrplan-Abfahrten
@@ -127,6 +135,7 @@ function departureRecentlyAnnounced(stationId, withinMs = 20 * 60 * 1000) {
 }
 
 const SHIP_STORAGE_KEY = 'ansage-gewaehltes-schiff';
+const AUDIO_VOICE_STORAGE_KEY = 'ansage-gewaehlte-stimme';
 
 function currentShip() {
   const fleet = state.config.fleet || [];
@@ -247,16 +256,26 @@ function audioVersionSuffix() {
   const v = state.config.audioVersion;
   return v ? `?v=${v}` : '';
 }
+// Liefert den Dateinamen-Zusatz für die gewählte Ansage-Stimme. "Eigen"
+// (eigene Aufnahme) existiert nur für die drei Ankunfts-Ansagen "mit
+// Seitenausstieg" - überall sonst fällt "Eigen" automatisch auf die
+// weibliche Stimme zurück (hasEigen=false).
+function voiceSuffix(hasEigen) {
+  if (state.audioVoice === 'eigen' && hasEigen) return '';
+  return state.audioVoice === 'maennlich' ? '_maennlich' : '_weiblich';
+}
 function arrivalAudioUrl(stationCfg, berthType) {
   const leg = arrivingLegForStation(stationCfg);
-  let suffix = '';
+  let typeSuffix = '';
+  let hasEigen = berthType === 'mitSeitenausstieg';
   if (leg && leg.direkt && (stationCfg.arrival.throughTexts || {})[berthType]) {
     const zielStation = (state.config.stations || []).find(s =>
       s.fahrplanHafen !== stationCfg.fahrplanHafen && s.fahrplanHafen !== leg.route.split('-')[0]
     );
-    suffix = zielStation ? `_durchgang_${zielStation.id}` : '_durchgang';
+    typeSuffix = zielStation ? `_durchgang_${zielStation.id}` : '_durchgang';
+    hasEigen = false; // Durchgangs-Ansage existiert nur per TTS, keine eigene Aufnahme
   }
-  return `audio/arrival_${stationCfg.id}_${berthType}${suffix}.mp3${audioVersionSuffix()}`;
+  return `audio/arrival_${stationCfg.id}_${berthType}${typeSuffix}${voiceSuffix(hasEigen)}.mp3${audioVersionSuffix()}`;
 }
 // Ablege-Ansagen enthalten den Schiffsnamen ({schiff}) und sind daher pro
 // Schiff als eigene Audiodatei vorproduziert. Für Schiffe, für die noch
@@ -265,14 +284,15 @@ function arrivalAudioUrl(stationCfg, berthType) {
 function departureAudioUrl(stationCfg) {
   const ship = currentShip();
   const shipSuffix = ship ? `_${ship.audioKey}` : '';
+  const vSuffix = voiceSuffix(false);
   const route = selectedRoute(stationCfg);
   const base = route
-    ? `audio/departure_${stationCfg.id}_${route.id}${shipSuffix}.mp3`
-    : (stationCfg ? `audio/departure_${stationCfg.id}${shipSuffix}.mp3` : `audio/departure_generic${shipSuffix}.mp3`);
+    ? `audio/departure_${stationCfg.id}_${route.id}${shipSuffix}${vSuffix}.mp3`
+    : (stationCfg ? `audio/departure_${stationCfg.id}${shipSuffix}${vSuffix}.mp3` : `audio/departure_generic${shipSuffix}${vSuffix}.mp3`);
   return base + audioVersionSuffix();
 }
 function autodeckAudioUrl() {
-  return `audio/secondary_autodeck_freigabe.mp3${audioVersionSuffix()}`;
+  return `audio/secondary_autodeck_freigabe${voiceSuffix(false)}.mp3${audioVersionSuffix()}`;
 }
 
 function speak(text) {
@@ -426,6 +446,7 @@ async function loadConfig() {
   resetDepartureTracking(null);
   renderStations();
   bindShipSelect();
+  bindAudioVoiceSelect();
 }
 
 // Färbt den Seitenhintergrund passend zum gewählten Schiff ein (rein
@@ -453,6 +474,19 @@ function bindShipSelect() {
     applyShipBackground();
     updateAutoModeStatus();
     reorderStations();
+  });
+}
+
+function bindAudioVoiceSelect() {
+  const select = document.getElementById('audioVoiceSelect');
+  let saved = null;
+  try { saved = localStorage.getItem(AUDIO_VOICE_STORAGE_KEY); } catch (e) { /* localStorage evtl. blockiert */ }
+  state.audioVoice = ['eigen', 'weiblich', 'maennlich'].includes(saved) ? saved : 'eigen';
+  select.value = state.audioVoice;
+
+  select.addEventListener('change', () => {
+    state.audioVoice = select.value;
+    try { localStorage.setItem(AUDIO_VOICE_STORAGE_KEY, select.value); } catch (e) { /* ignore */ }
   });
 }
 

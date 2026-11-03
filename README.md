@@ -127,6 +127,14 @@ Aktuell vorhanden:
 | `departure_generic.mp3` | Ablegen, falls kein Hafen zugeordnet werden konnte |
 | `secondary_autodeck_freigabe.mp3` | Manuelle Zusatzansage "Autodeck-Freigabe" |
 
+**Ansage-Stimme (Auswahl im UI):** Jede Audiodatei existiert in bis zu drei Varianten, unterschieden durch ein Suffix vor `.mp3`:
+
+- kein Suffix ("Eigene Aufnahme") – nur für die drei Ankunfts-Ansagen "mit Seitenausstieg" (Dagebüll, Wyk auf Föhr, Wittdün auf Amrum), vom Nutzer selbst eingesprochen.
+- `_weiblich` – Stimme "Alina" (Cartesia, per Speko-TTS erzeugt)
+- `_maennlich` – Stimme "Thomas" (ElevenLabs, per Speko-TTS erzeugt)
+
+Die Auswahl "Eigene Aufnahme (wo vorhanden, sonst Weiblich)" im UI spielt für die drei genannten Ankunfts-Ansagen die eigene Aufnahme, für alle anderen automatisch `_weiblich`. Bei den TTS-Stimmen wird "Wyk" aussprachebedingt intern als "Wiik" synthetisiert (nur die Audio-Eingabe, nicht der angezeigte Text).
+
 **Cache-Busting:** Die App hängt an jede Audio-URL `?v=<audioVersion>` an (Wert aus `stations.json`). Nach dem Ersetzen/Aktualisieren von MP3-Dateien `audioVersion` in `stations.json` um 1 erhöhen – sonst kann es sein, dass Browser oder GitHub-Pages-CDN noch die alte, zwischengespeicherte Version abspielen, obwohl die Datei im Repo schon aktuell ist.
 
 Die exakten Texte für jede Datei stehen in `stations.json` (`arrival.texts`, `departureRoutes`, `textTemplates`, `secondaryAnnouncements` – Platzhalter `{hafen}` durch den jeweiligen Hafennamen ersetzen). Hochladen entweder per `git`, oder direkt über die GitHub-Weboberfläche: Ordner `audio/` öffnen → "Add file" → "Upload files" → Dateien reinziehen → Commit.
