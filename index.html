@@ -63,6 +63,7 @@
   <option value="eigen">Eigene Aufnahme (wo vorhanden, sonst Weiblich)</option>
   <option value="weiblich">Weiblich (Alina)</option>
   <option value="maennlich">Männlich (Thomas)</option>
+  <option value="falk">Männlich (Falk)</option>
 </select>
 
 <label class="berthLabel">Stimme für Ansagen (nur Notbehelf, falls keine Audiodatei vorliegt)</label>
@@ -262,7 +263,9 @@ function audioVersionSuffix() {
 // weibliche Stimme zurück (hasEigen=false).
 function voiceSuffix(hasEigen) {
   if (state.audioVoice === 'eigen' && hasEigen) return '';
-  return state.audioVoice === 'maennlich' ? '_maennlich' : '_weiblich';
+  if (state.audioVoice === 'maennlich') return '_maennlich';
+  if (state.audioVoice === 'falk') return '_falk';
+  return '_weiblich';
 }
 function arrivalAudioUrl(stationCfg, berthType) {
   const leg = arrivingLegForStation(stationCfg);
@@ -481,7 +484,7 @@ function bindAudioVoiceSelect() {
   const select = document.getElementById('audioVoiceSelect');
   let saved = null;
   try { saved = localStorage.getItem(AUDIO_VOICE_STORAGE_KEY); } catch (e) { /* localStorage evtl. blockiert */ }
-  state.audioVoice = ['eigen', 'weiblich', 'maennlich'].includes(saved) ? saved : 'eigen';
+  state.audioVoice = ['eigen', 'weiblich', 'maennlich', 'falk'].includes(saved) ? saved : 'eigen';
   select.value = state.audioVoice;
 
   select.addEventListener('change', () => {
